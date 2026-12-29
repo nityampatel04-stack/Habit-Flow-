@@ -24,8 +24,11 @@ jobs:
         with:
           gradle-version: '8.9'
 
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
+      - name: Accept Android SDK licenses
+        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses || true
+
+      - name: Install Android SDK packages
+        run: "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-35" "build-tools;35.0.0"
 
       - name: Extract project
         run: unzip -q HabitFlow_GitHub_Project.zip -d project
@@ -38,3 +41,4 @@ jobs:
         with:
           name: HabitFlow-APK
           path: project/app/build/outputs/apk/debug/app-debug.apk
+          retention-days: 14
